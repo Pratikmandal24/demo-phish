@@ -1,0 +1,408 @@
+
+/* ===================================
+   PhishTriage - Team CyberShadows
+   Frontend Styling
+   =================================== */
+
+/* Theme colors */
+:root {
+    --background: #0b1120;
+    --card: #111827;
+    --border: #263449;
+    --primary: #2563eb;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --safe: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(
+        135deg, #111827, #172554
+    );
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 36px;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+header p {
+    color: var(--muted);
+    margin: 5px 0 12px;
+}
+
+header span {
+    display: inline-block;
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--safe);
+    border: 1px solid var(--safe);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Dashboard layout */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Dashboard cards */
+section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+section h2 {
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+section h3 {
+    font-size: 16px;
+    margin: 18px 0 10px;
+}
+
+/* Input labels */
+label {
+    display: block;
+    margin: 12px 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Input fields */
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: var(--muted);
+}
+
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+/* General buttons */
+button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Analyze button */
+#analyzeBtn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+}
+
+#analyzeBtn:hover {
+    background: #1d4ed8;
+}
+
+/* Clear button */
+#clearBtn {
+    width: 100%;
+    background: #1e293b;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+#clearBtn:hover {
+    background: #334155;
+}
+
+/* Risk score */
+#riskScore {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+}
+
+/* Risk progress bar */
+#riskBar {
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    appearance: none;
+    background: #1e293b;
+}
+
+#riskBar::-webkit-progress-bar {
+    background: #1e293b;
+    border-radius: 10px;
+}
+
+#riskBar::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+#riskBar::-moz-progress-bar {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+/* Verdict */
+#verdict {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #1e293b;
+    color: var(--muted);
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Risk colors for JavaScript integration */
+#riskScore.safe,
+#verdict.safe {
+    color: var(--safe);
+}
+
+#riskScore.warning,
+#verdict.warning {
+    color: var(--warning);
+}
+
+#riskScore.danger,
+#verdict.danger {
+    color: var(--danger);
+}
+
+#verdict.safe {
+    background: rgba(34, 197, 94, 0.12);
+}
+
+#verdict.warning {
+    background: rgba(245, 158, 11, 0.12);
+}
+
+#verdict.danger {
+    background: rgba(239, 68, 68, 0.12);
+}
+
+#riskBar.safe::-webkit-progress-value {
+    background: var(--safe);
+}
+
+#riskBar.warning::-webkit-progress-value {
+    background: var(--warning);
+}
+
+#riskBar.danger::-webkit-progress-value {
+    background: var(--danger);
+}
+
+#riskBar.safe::-moz-progress-bar {
+    background: var(--safe);
+}
+
+#riskBar.warning::-moz-progress-bar {
+    background: var(--warning);
+}
+
+#riskBar.danger::-moz-progress-bar {
+    background: var(--danger);
+}
+
+/* Detected threats */
+#threatList {
+    list-style: none;
+}
+
+#threatList li {
+    background: #1e293b;
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Safety recommendation */
+#recommendation {
+    background: rgba(34, 197, 94, 0.08);
+    border-left: 3px solid var(--safe);
+    color: #bbf7d0;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Save button */
+#saveBtn {
+    width: 100%;
+    background: #0f766e;
+    color: white;
+}
+
+#saveBtn:hover:not(:disabled) {
+    background: #0d9488;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Review queue */
+.review {
+    grid-column: 1 / -1;
+}
+
+.review p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#reviewQueue {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.review-item {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+/* Reporting links */
+.reporting {
+    grid-column: 1 / -1;
+}
+
+.reporting a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 5px 10px 5px 0;
+    transition: background 0.2s;
+}
+
+.reporting a:hover {
+    background: #1e293b;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+        gap: 16px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    #riskScore {
+        font-size: 34px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
