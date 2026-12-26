@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishTriage | CyberShadows</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🛡️ PhishTriage</h1>
+        <p>Offline Phishing & Fake Invoice Triage</p>
+        <span>🔒 Offline Mode</span>
+    </header>
+
+    <main>
+
+        <section class="scanner">
+            <h2>Threat Scanner</h2>
+
+            <label for="inputType">Select input type:</label>
+            <select id="inputType">
+                <option value="email">Email</option>
+                <option value="invoice">Invoice</option>
+                <option value="url">URL Metadata</option>
+            </select>
+
+            <label for="message">Suspicious content:</label>
+            <textarea id="message" rows="8"
+                placeholder="Paste suspicious content here...">
+            </textarea>
+
+            <button id="analyzeBtn">Analyze Threat</button>
+            <button id="clearBtn">Clear</button>
+        </section>
+
+        <section class="results">
+            <h2>Analysis Results</h2>
+
+            <h3>Risk Score</h3>
+            <h1 id="riskScore">-- / 100</h1>
+
+            <progress id="riskBar" value="0" max="100">
+            </progress>
+
+            <p id="verdict">Awaiting analysis</p>
+
+            <h3>Detected Threats</h3>
+            <ul id="threatList">
+                <li>No analysis performed yet.</li>
+            </ul>
+
+            <h3>Recommended Action</h3>
+            <p id="recommendation">
+                Analyze content to receive safety guidance.
+            </p>
+
+            <button id="saveBtn" disabled>
+                Add to Review Queue
+            </button>
+        </section>
+
+        <section class="review">
+            <h2>Review Queue</h2>
+            <p>Flagged items stored locally with masked personal data.</p>
+            <div id="reviewQueue">
+                No saved items.
+            </div>
+        </section>
+
+        <section class="reporting">
+            <h2>Official Reporting</h2>
+
+            <a href="https://www.cert-in.org.in/"
+               target="_blank" rel="noopener noreferrer">
+                CERT-In
+            </a>
+
+            <a href="https://cybercrime.gov.in/"
+               target="_blank" rel="noopener noreferrer">
+                National Cyber Crime Reporting Portal
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Developed by Team CyberShadows</p>
+        <p>Offline analysis | Privacy First</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
