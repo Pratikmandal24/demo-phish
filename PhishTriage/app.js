@@ -54,6 +54,11 @@ function analyzeContent(text, type) {
             reason: "Possible request for sensitive information."
         },
         {
+           pattern: /https?:\/\/\S{100,}/i,
+           points: 10,
+           reason: "Unusually long URL detected."
+        },
+        {
             pattern: /\b(account suspended|account blocked|account terminated)\b/i,
             points: 20,
             reason: "Account suspension threat detected."
